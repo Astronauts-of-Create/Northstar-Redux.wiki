@@ -1,7 +1,6 @@
 Planet Dimensions must be placed in `data/<namespace>/northstar/planet_dimension/<name>.json`, they define the properties Northstar uses for each dimension.  
 Dimensions do not allow for rockets to land directly, they must reference a valid planet which then has to be used to access the dimension, this might be changed in the future.
 
-
 | Field                 | Type                                                                                          | Default                                                                                                           | Description                                                                                                                                                                                             |
 |-----------------------|-----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `planet`              | ResourceKey&lt;Planet&gt;                                                                     | None                                                                                                              | The planet this dimension is attached to, used for rendering and telescope access                                                                                                                       |
@@ -23,13 +22,22 @@ Dimensions do not allow for rockets to land directly, they must reference a vali
 
 ## Atmosphere
 
-| Field                           | Type           | Default                      | Description                                                                                                                                                                                                    |
-|---------------------------------|----------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `fluid`                         | Fluid          | `northstar:oxygen`           | The fluid that can be collected from an Atmospheric concentrator. Also used to determine which entities can breath in this atmosphere. Note: automatically set to `minecraft:empty` if the `pressure` is zero. |
-| `fluid_nbt`                     | NbtCompound    | `{}`                         | The NBT attached to the fluid, required an appropriate Fluid Handler to be registered. Note: this feature isn't available yet and is expected to be released in version 0.7.0.                                 |
-| `collection_rate`               | Float          | 10                           | The collection rate of an atmospheric concentrator running at 256 RPM, scaled linearly.                                                                                                                        |
-| `pressure_atm`<br>`pressure_pa` | Float<br>Float | 1<br>-                       | The pressure in Standard Atmospheres (atm) or Pascals (Pa).                                                                                                                                                    |
-| `daytime_star_brightness`       | Float [0; 1]   | 1 if `fluid` is `empty` or 0 | The minimum brightness stars should have at all times, optional.                                                                                                                                               |
+| Field                           | Type                        | Default                      | Description                                                      |
+|---------------------------------|-----------------------------|------------------------------|------------------------------------------------------------------|
+| `composition`                   | List&lt;AtmosphereFluid&gt; | Oxygen                       | The atmosphere composition                                       |
+| `pressure_atm`<br>`pressure_pa` | Float<br>Float              | 1<br>-                       | The pressure in Standard Atmospheres (atm) or Pascals (Pa).      |
+| `daytime_star_brightness`       | Float [0; 1]                | 1 if `fluid` is `empty` or 0 | The minimum brightness stars should have at all times, optional. |
+
+### AtmosphereFluid
+
+| Field             | Type                     | Default | Description                                                                             |
+|-------------------|--------------------------|---------|-----------------------------------------------------------------------------------------|
+| `fluid`           | ResourceKey&lt;Fluid&gt; | -       | The fluid                                                                               |
+| `fluid_data`      | NBT Compound¹            | `{}`    | The extra data associated with the fluid when creating a fluidstack, eg: potion effects |
+| `collection_rate` | Float                    | 10      | The collection rate in mB/t using an atmospheric concentrator running at 256 RPM        |
+| `breathable`      | Boolean                  | true    | If this fluid is considered dense enough to be breathed by entities                     |
+
+1. Data component map on 1.21.1
 
 ## KubeJS registration
 
@@ -39,5 +47,10 @@ See the [KubeJS wiki page](KubeJS#data-generation) on how to access a builder an
 
 ## Revisions
 
+- **0.6.5**:
+    - Removed Atmosphere `fluid`, `fluid_nbt` and `collection_rate` fields
+    - Added Atmosphere `composition` field
+    - Renamed `averageTemperature` to `average_temperature`
+    - Added `average_temperature`'s missing default value
 - **0.6.0**:
     - Added data-driven planets
